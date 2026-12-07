@@ -37,7 +37,7 @@ interface Conversation {
 
 export default function AIAssistantPage() {
   const { connected, publicKey } = useWallet()
-  const { t } = useTranslation()
+  const { t, locale } = useTranslation()
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeConversationId, setActiveConversationId] = useState<string>('')
   const [inputMessage, setInputMessage] = useState('')
@@ -89,7 +89,7 @@ export default function AIAssistantPage() {
           title: s.title || '未命名对话',
           messages: [],
           sessionId: s.session_id,
-          timestamp: new Date(s.created_at).toLocaleDateString('zh-CN'),
+          timestamp: new Date(s.created_at).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US'),
         }))
         setConversations(historyConvs)
 
@@ -397,6 +397,7 @@ export default function AIAssistantPage() {
         <div className="flex-shrink-0 border-b border-gray-800 p-4">
           <div className="mb-3 flex gap-2">
             <Button
+              aria-expanded={leftPanelMode === 'knowledge'}
               variant={leftPanelMode === 'knowledge' ? 'primary' : 'outline'}
               size="sm"
               className="flex flex-1 items-center justify-center"
@@ -511,6 +512,7 @@ export default function AIAssistantPage() {
           <>
             {/* 知识库：上传区域 */}
             <div className="border-b border-gray-800 p-4">
+              <h2 className="mb-3 text-sm font-semibold text-white">{t('chat.knowledgeBase')}</h2>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -526,17 +528,21 @@ export default function AIAssistantPage() {
                 disabled={!connected || uploading}
               >
                 <Upload className="h-4 w-4" />
-                <span className="ml-2">{uploading ? '上传中...' : '上传文档'}</span>
+                <span className="ml-2">
+                  {uploading ? t('chat.uploadingDocument') : t('chat.uploadDocument')}
+                </span>
               </Button>
-              <p className="mt-2 text-xs text-gray-500">支持 PDF, DOC, DOCX, MD, TXT</p>
+              <p className="mt-2 text-xs text-gray-500">{t('chat.knowledgeFormats')}</p>
             </div>
 
             {/* 知识库：文档列表 */}
             <div className="flex-1 overflow-y-auto p-4">
               {!connected ? (
-                <div className="text-center text-sm text-gray-400">请先连接钱包</div>
+                <div className="text-center text-sm text-gray-400">
+                  {t('chat.knowledgeConnect')}
+                </div>
               ) : knowledgeDocs.length === 0 ? (
-                <div className="text-center text-sm text-gray-400">暂无文档</div>
+                <div className="text-center text-sm text-gray-400">{t('chat.knowledgeEmpty')}</div>
               ) : (
                 <div className="space-y-2">
                   {knowledgeDocs.map((doc) => (
@@ -556,7 +562,9 @@ export default function AIAssistantPage() {
                             {doc.file_type} · {(doc.file_size / 1024).toFixed(1)} KB
                           </p>
                           <p className="mt-1 text-xs text-gray-500">
-                            {new Date(doc.upload_time).toLocaleDateString('zh-CN')}
+                            {new Date(doc.upload_time).toLocaleDateString(
+                              locale === 'zh' ? 'zh-CN' : 'en-US'
+                            )}
                           </p>
                         </div>
                         <button
@@ -575,8 +583,10 @@ export default function AIAssistantPage() {
             {/* 知识库：底部信息 */}
             <div className="flex-shrink-0 border-t border-gray-800 p-4">
               <div className="text-xs text-gray-500">
-                <p>已上传 {knowledgeDocs.length} 个文档</p>
-                <p className="mt-1">AI 会自动使用知识库内容</p>
+                <p>
+                  {t('chat.knowledgeUploaded').replace('{count}', String(knowledgeDocs.length))}
+                </p>
+                <p className="mt-1">{t('chat.knowledgeHint')}</p>
               </div>
             </div>
           </>

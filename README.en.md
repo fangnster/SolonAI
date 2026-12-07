@@ -1,5 +1,7 @@
 # SolonAI | AI-Assisted DeFi Workspace for Solana
 
+**[View all 5 interface screenshots →](#interface-preview)**
+
 [简体中文](README.md) · English
 
 SolonAI is an AI-assisted DeFi application for Solana users. It brings **wallet holdings, swap quotes, strategy analysis, and risk information** into one workspace. Users can see what their wallet holds, estimate what a swap would return, and understand the risks to consider before taking action.
@@ -19,6 +21,10 @@ SolonAI is an AI-assisted DeFi application for Solana users. It brings **wallet 
 
 ![SolonAI wallet dashboard showing sample portfolio totals and SOL and USDC holdings](docs/images/wallet-dashboard-en.jpg)
 
+**Portfolio analysis.** The demo screen breaks out realized and unrealized returns and illustrates risk flags such as high-risk tokens and unlimited token approvals. All figures and alerts are examples.
+
+![SolonAI portfolio analysis showing sample returns and risk flags in English](docs/images/portfolio-analysis-en.jpg)
+
 **Strategy builder.** The form takes a token, amount, risk preference, and time horizon. The displayed APY ranges are illustrative.
 
 ![SolonAI strategy form showing the token selector, risk preferences, and time horizon](docs/images/strategy-builder-en.jpg)
@@ -26,6 +32,10 @@ SolonAI is an AI-assisted DeFi application for Solana users. It brings **wallet 
 **AI assistant.** The workspace includes a knowledge-base entry point, suggested prompts, and an example question in the composer before submission.
 
 ![SolonAI chat workspace with a knowledge-base button and a draft question about staking and lending risk](docs/images/ai-assistant-en.jpg)
+
+**AI knowledge base.** The panel shows supported document formats and the upload state before a wallet is connected.
+
+![SolonAI AI assistant with the English knowledge-base panel open](docs/images/knowledge-base-en.jpg)
 
 ## Problems it addresses
 

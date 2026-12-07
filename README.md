@@ -1,5 +1,7 @@
 # SolonAI｜Solana 链上资产与 DeFi 助手
 
+**[查看全部 5 张界面截图 →](#界面预览)**
+
 **[Read the current SolonAI project overview in English →](README.en.md)**
 
 以下为中文项目介绍。
@@ -21,6 +23,10 @@ SolonAI 是一款面向 Solana 用户的 AI 辅助 DeFi 应用。它把**钱包�
 
 ![SolonAI 钱包资产看板，显示样例总资产及 SOL 和 USDC 持仓](docs/images/wallet-dashboard.jpg)
 
+**资产诊断。** 示例页展示已实现和未实现盈亏，并用高风险代币、无限授权等案例说明风险提示。金额、收益率和风险提示均为示例。
+
+![SolonAI 中文资产诊断页，展示示例盈亏和风险提示](docs/images/portfolio-analysis.jpg)
+
 **策略中心**展示代币、金额、风险偏好和期限等输入。图中的收益率区间是界面示例。
 
 ![SolonAI 策略表单，显示代币选择、风险偏好和期限](docs/images/strategy-builder.jpg)
@@ -28,6 +34,10 @@ SolonAI 是一款面向 Solana 用户的 AI 辅助 DeFi 应用。它把**钱包�
 **AI 助手**展示对话、知识库入口和快捷提问，输入框里是尚未发送的示例问题。
 
 ![SolonAI AI 助手，带知识库入口和一条关于质押与借贷风险的示例提问](docs/images/ai-assistant.jpg)
+
+**AI 知识库。** 面板展示支持的文档格式，以及未连接钱包时的上传状态。
+
+![SolonAI 中文 AI 助手，知识库面板已展开](docs/images/knowledge-base.jpg)
 
 ## 解决的问题
 
