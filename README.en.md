@@ -1,36 +1,33 @@
-# SolonAI | AI-Assisted Solana DeFi Application
+# SolonAI | AI-Assisted DeFi Workspace for Solana
 
 [简体中文](README.md) · English
 
-SolonAI brings Solana wallet balances and token swap quotes into one application. Users can inspect holdings in a dashboard, and AI agents can consume the same on-chain data through an API. The project focuses on two problems that can affect trading decisions: **amounts can change when converted between systems**, and **old balances can still look current after a cache hit**.
+SolonAI is an AI-assisted DeFi application for Solana users. It brings **wallet holdings, swap quotes, strategy analysis, and risk information** into one workspace. Users can see what their wallet holds, estimate what a swap would return, and understand the risks to consider before taking action.
 
-## What SolonAI solves
+## What users can do
 
-- **Incorrect balances or quote amounts.** SOL uses nine decimal places, while standard Solana USDC uses six. An earlier quote endpoint applied nine decimals to every token, so an input of 1 USDC could be interpreted as 1,000 USDC. Wallet reports now carry the raw integer and token precision, and the quote endpoint takes an explicit base-unit string, `amount_raw`. For example, 1 USDC is sent as `"1000000"`, with no floating-point conversion at the quote boundary.
-- **Stale balances and out-of-order refreshes.** Wallet reports record when the chain data was read and keep that window on cache hits. The UI expires the report as it ages. If overlapping requests complete out of order, an atomic Redis check prevents a superseded refresh from overwriting the cache.
-- **Ambiguous wallet holdings.** One wallet can hold the same token in several accounts. Reports preserve each token account's address, owner, token program, and Solana read-context slot so readers can distinguish and reconcile those accounts.
-
-## How it is built
-
-| Layer | Key technologies and responsibilities |
+| Feature | What it offers |
 | --- | --- |
-| On-chain data | **Solana RPC, Solana SDK, and SPL Token** read native SOL and Legacy Token Program accounts and validate amounts, precision, and account identity. |
-| API and quotes | **Python and FastAPI** expose raw integers and exact decimal text as JSON strings. **Jupiter and Raydium adapters** accept base units, and the API checks the returned quote against the request. |
-| Storage and caching | **PostgreSQL and SQLAlchemy** support application data persistence. **Redis and Lua** cache wallet reports and make refresh eligibility and report publication a single atomic operation. |
-| UI and agent workflows | **Next.js and TypeScript** validate and display wallet reports, handle out-of-order replies, and expire stale balances. The repository also includes optional **LangGraph and LangChain** orchestration and RAG modules for future on-chain tool integration. |
+| Wallet dashboard | Connect a Solana wallet, view SOL and SPL token balances, distinguish separate accounts for the same token, and see when balances were read. |
+| Swap quotes | Specify the tokens and input amount through a quote API, estimate the output amount, and set a slippage tolerance. |
+| AI chat and strategy exploration | Ask questions about DeFi protocols in plain language. The strategy module uses an investment amount, risk preference, and time horizon to generate options for review. |
+| Risk review | View risk assessments, alerts, transaction history, and token approvals together to identify activity that warrants a closer look. |
 
-The reproducible scope covers **wallet reporting and swap quote amount validation**. The offline demo uses controlled quote data. Live provider validation, full authentication, and automated trading remain future work.
+## Problems it addresses
 
-## Try the offline demo
+- **Fragmented information.** Wallet holdings, protocol documentation, quotes, and risk information often live in different tools. SolonAI puts them in one workspace so users can move from understanding their holdings to exploring what they could do next.
+- **Incorrect amounts and stale balances.** Token decimal precision varies. SolonAI preserves integer amounts and token precision from chain reads through the API and UI. Cached reports retain the original read time so users can tell how current the displayed balance is.
+- **Strategy suggestions need context.** The agent workflow uses the user's intent, budget, and risk preference. It retrieves relevant protocol information to help explain the assumptions and risks behind the options it presents.
 
-The demo exercises the FastAPI quote route with an injected provider. It requires no wallet keys, model credentials, or external quote connection.
+## Key technologies
 
-```bash
-git clone https://github.com/fangnster/SolonAI.git
-cd SolonAI
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r apps/api/requirements.txt -r requirements-dev.txt
-.venv/bin/python scripts/demo_swap_quote.py
-```
+| Layer | Design |
+| --- | --- |
+| User interface | **Next.js, TypeScript, and Solana Wallet Adapter** power wallet connection, the holdings dashboard, chat, and strategy screens. |
+| On-chain data and quotes | **Solana RPC, the Solana SDK, and SPL Token** provide wallet and token account data. **FastAPI** exposes wallet and quote endpoints, with **Jupiter and Raydium adapters** for quote providers. |
+| Agent orchestration and retrieval | **LangGraph and LangChain** orchestrate intent recognition, data retrieval, strategy analysis, and risk checks. **Retrieval-augmented generation (RAG) with FAISS** brings in relevant protocol and strategy documents. |
+| Storage and caching | **PostgreSQL and SQLAlchemy** persist application data. **Redis and Lua** manage wallet report freshness and keep superseded refreshes from overwriting newer results. |
 
-[Setup and local launch](docs/en/SETUP.md) · [Architecture and implementation status](docs/en/ARCHITECTURE.md) · [Wallet API](docs/en/API.md) · [Swap quote contract](docs/en/QUOTE_CONTRACT.md) · [Testing and reproduction](docs/en/TESTING.md) · [Project history](docs/en/PORTFOLIO.md)
+**Wallet reporting and swap amount validation** can be reproduced offline. The repository also includes chat, strategy, and risk modules. Their end-to-end live integration remains to be validated.
+
+[Setup](docs/en/SETUP.md) · [System architecture](docs/en/ARCHITECTURE.md) · [Wallet API](docs/en/API.md) · [Quote API](docs/en/QUOTE_CONTRACT.md) · [Offline demo](docs/en/DEMO.md)

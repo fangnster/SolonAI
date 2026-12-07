@@ -1,36 +1,33 @@
-# SolonAI｜Solana DeFi 智能应用
+# SolonAI｜Solana 链上资产与 DeFi 助手
 
 简体中文 · [English](README.en.md)
 
-SolonAI 把 Solana 钱包余额和代币兑换报价接入同一个应用，让用户查看持仓，也让 AI Agent 能通过接口读取一致的链上数据。项目重点解决两个会影响交易判断的问题：**金额在系统之间传递时被换算错**，以及**钱包余额已经过期，界面却还把它当成最新数据**。
+SolonAI 是一款面向 Solana 用户的 AI 辅助 DeFi 应用。它把**钱包持仓、兑换报价、策略分析和风险提示**放在同一个工作台，让用户看清自己的持仓、估算一笔兑换能换到多少，并在决定下一步操作前了解相关风险。
 
-## 它解决什么问题
+## 产品功能
 
-- **余额和报价金额容易算错。** SOL 使用 9 位小数，常见的 Solana USDC 使用 6 位。过去接口把兑换输入统一按 9 位换算，输入 1 USDC 会被当成 1,000 USDC。现在钱包报告保留原始整数与代币精度，报价接口只接收明确的最小单位字符串 `amount_raw`。例如，1 USDC 传入 `"1000000"`，无需用浮点数推算精度。
-- **缓存可能把旧余额显示成新余额。** 钱包报告记录从链上读取数据的时间窗口，缓存命中时保留该时间。界面打开后，报告会随时间过期。多个请求同时刷新时，Redis 在写入前原子检查刷新资格，防止被后续请求取代的任务把旧结果写回缓存。
-- **同一种代币可能存在多个账户。** 钱包报告保留代币账户地址、所有者、Token Program 和读取 slot（Solana 的链上读取上下文），让同一代币的不同账户可以分别核对。
+| 功能 | 用户能做什么 |
+| --- | --- |
+| 钱包资产看板 | 连接 Solana 钱包，查看 SOL 和 SPL 代币余额，区分同一种代币下的不同账户，并查看余额读取时间。 |
+| 代币兑换报价 | 通过报价 API 指定要兑换的代币和数量，查看预估能收到多少代币，并设置可接受的滑点。 |
+| AI 对话与策略 | 通过自然语言了解 DeFi 协议。策略模块根据资金规模、风险偏好和期限生成候选方案，供用户比较和复核。 |
+| 风险查看 | 风险界面集中呈现风险评估、告警、交易记录和授权信息，帮助用户找到需要进一步核查的操作。 |
+
+## 解决的问题
+
+- **信息分散。** 钱包持仓、协议知识、报价和风险信息通常分布在不同入口。SolonAI 把这些信息组织到同一个工作台，便于从「我持有什么」继续问到「下一步有哪些选择」。
+- **金额容易换算错，余额也可能过期。** 代币精度各不相同。系统在链上读取、API 和前端之间保留原始整数及精度，并在缓存命中时保留原始读取时间，让用户能判断页面上的余额是否还有效。
+- **策略建议需要上下文。** Agent 将用户意图、资金约束和风险偏好传给对应的工作流，并通过知识库检索补充协议背景，便于用户理解建议的条件与风险。
 
 ## 关键技术
 
 | 层级 | 技术与职责 |
 | --- | --- |
-| 链上数据 | **Solana RPC、Solana SDK、SPL Token** 读取 SOL 和 Legacy Token Program 账户，校验原始数量、精度与账户身份。 |
-| API 与报价 | **Python、FastAPI** 将原始整数和精确小数字符串传给客户端。**Jupiter / Raydium 适配层**接收指定代币的最小单位，API 校验返回报价与请求是否一致。 |
-| 存储与缓存 | **PostgreSQL / SQLAlchemy** 提供应用数据持久化。**Redis / Lua** 管理报告缓存，并将刷新资格检查与缓存写入合成一次原子操作。 |
-| 界面与 Agent | **Next.js / TypeScript** 校验和呈现钱包报告，并处理慢响应与过期状态。仓库另有 **LangGraph / LangChain** 的可选 Agent 编排及 RAG 模块，为后续链上工具接入提供基础。 |
+| 用户界面 | **Next.js、TypeScript、Solana Wallet Adapter** 提供钱包接入、资产看板、AI 对话和策略界面。 |
+| 链上数据与报价 | **Solana RPC、Solana SDK、SPL Token** 读取钱包和代币账户。**FastAPI** 统一余额与报价接口，**Jupiter 和 Raydium 适配器**连接报价服务。 |
+| AI 编排与知识检索 | **LangGraph、LangChain** 编排意图识别、数据获取、策略分析和风险检查。**RAG 与 FAISS** 从协议及策略文档中检索相关内容。 |
+| 数据存储与缓存 | **PostgreSQL、SQLAlchemy** 持久化应用数据。**Redis、Lua** 管理钱包报告时效，避免较早发出的刷新请求晚到后覆盖较新的结果。 |
 
-当前可复现的主线是**钱包报告与兑换报价的金额校验**。离线演示使用受控报价数据。实时提供方联调、完整鉴权和自动交易属于后续工作。
+当前可离线复现**钱包报告和兑换报价的金额校验**。AI 对话、策略和风险模块已包含在代码库中，完整的在线集成仍待验证。
 
-## 快速体验
-
-离线报价演示使用真实 FastAPI 路由和注入的报价服务，无需钱包私钥、模型凭证或外部报价连接。
-
-```bash
-git clone https://github.com/fangnster/SolonAI.git
-cd SolonAI
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r apps/api/requirements.txt -r requirements-dev.txt
-.venv/bin/python scripts/demo_swap_quote.py
-```
-
-[项目安装与本地启动](docs/en/SETUP.md) · [系统架构与实现范围](docs/en/ARCHITECTURE.md) · [钱包 API](docs/en/API.md) · [兑换报价接口](docs/en/QUOTE_CONTRACT.md) · [测试与复现](docs/en/TESTING.md) · [原有项目资料](docs/README.md)
+[安装与运行](docs/en/SETUP.md) · [系统架构](docs/en/ARCHITECTURE.md) · [钱包 API](docs/en/API.md) · [报价 API](docs/en/QUOTE_CONTRACT.md) · [离线演示](docs/en/DEMO.md)
