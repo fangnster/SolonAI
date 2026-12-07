@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { WalletMultiButton } from '@solana/wallet-adapter-react-ui'
+import { BaseWalletMultiButton } from '@solana/wallet-adapter-react-ui'
 import { useTranslation } from '@/hooks/useTranslation'
 
 export const Header = () => {
@@ -12,8 +12,8 @@ export const Header = () => {
   const navigation = [
     { name: t('nav.dashboard'), href: '/dashboard' },
     { name: t('nav.strategy'), href: '/strategy' },
-    { name: 'AI 助手', href: '/ai' },
-    { name: '风控中心', href: '/risk' },
+    { name: t('nav.assistant'), href: '/ai' },
+    { name: t('nav.risk'), href: '/risk' },
   ]
 
   const toggleLanguage = () => {
@@ -58,7 +58,17 @@ export const Header = () => {
             </button>
 
             {/* Wallet Button */}
-            <WalletMultiButton />
+            <BaseWalletMultiButton
+              labels={{
+                'change-wallet': t('wallet.change'),
+                connecting: t('wallet.connecting'),
+                'copy-address': t('wallet.copyAddress'),
+                copied: t('wallet.copied'),
+                disconnect: t('wallet.disconnect'),
+                'has-wallet': t('wallet.connectSelected'),
+                'no-wallet': t('wallet.select'),
+              }}
+            />
           </div>
         </div>
       </div>

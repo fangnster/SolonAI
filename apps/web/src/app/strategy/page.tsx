@@ -73,7 +73,7 @@ export default function StrategyPage() {
         {/* Page Title */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-white">{t('strategy.title')}</h1>
-          <p className="mt-2 text-gray-400">根据你的风险偏好，AI为你生成最优策略</p>
+          <p className="mt-2 text-gray-400">{t('strategy.subtitle')}</p>
         </div>
 
         {/* Strategy Generator Form */}
@@ -175,9 +175,13 @@ export default function StrategyPage() {
               onClick={handleGenerate}
               disabled={!publicKey || !amount || generating}
             >
-              {generating ? t('strategy.generating') || '生成中...' : t('strategy.generateButton')}
+              {generating ? t('strategy.generating') : t('strategy.generateButton')}
             </Button>
-            {!publicKey && <p className="mt-2 text-center text-sm text-yellow-500">请先连接钱包</p>}
+            {!publicKey && (
+              <p className="mt-2 text-center text-sm text-yellow-500">
+                {t('strategy.connectHint')}
+              </p>
+            )}
           </div>
         </Card>
 
@@ -185,7 +189,7 @@ export default function StrategyPage() {
         <div>
           <h2 className="mb-6 text-2xl font-bold text-white">{t('strategy.recommended')}</h2>
           {loading ? (
-            <div className="text-center text-gray-400">加载中...</div>
+            <div className="text-center text-gray-400">{t('common.loading')}</div>
           ) : strategies.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {strategies.map((strategy) => (
@@ -194,7 +198,7 @@ export default function StrategyPage() {
             </div>
           ) : (
             <div className="text-center text-gray-400">
-              {publicKey ? '暂无策略，点击上方生成按钮创建策略' : '请先连接钱包'}
+              {publicKey ? t('strategy.empty') : t('strategy.connectHint')}
             </div>
           )}
         </div>

@@ -142,9 +142,9 @@ export default function DashboardPage() {
     displayWalletAssets?.total_value_usd ?? (connected ? null : mockPortfolioStats.totalValue)
 
   const tabs = [
-    { id: 'overview' as TabType, name: '资产总览' },
-    { id: 'profit' as TabType, name: '盈亏分析' },
-    { id: 'risk' as TabType, name: '风险诊断' },
+    { id: 'overview' as TabType, name: t('dashboard.overviewTab') },
+    { id: 'profit' as TabType, name: t('dashboard.profitTab') },
+    { id: 'risk' as TabType, name: t('dashboard.riskTab') },
   ]
 
   return (
@@ -155,8 +155,8 @@ export default function DashboardPage() {
           <h1 className="text-3xl font-bold text-white">{t('dashboard.title')}</h1>
           <p className="mt-2 text-gray-400">
             {connected
-              ? `钱包已连接: ${publicKey?.toBase58().slice(0, 8)}...`
-              : '欢迎回来！这是你的资产概览'}
+              ? `${t('wallet.connected')}: ${publicKey?.toBase58().slice(0, 8)}...`
+              : t('dashboard.welcome')}
           </p>
         </div>
 
@@ -166,10 +166,10 @@ export default function DashboardPage() {
             <div className="flex items-center gap-4">
               <span className="text-4xl">👛</span>
               <div className="flex-1">
-                <h3 className="mb-2 text-lg font-semibold text-white">连接钱包查看真实资产</h3>
-                <p className="text-sm text-gray-400">
-                  点击右上角连接钱包按钮，即可查看您的链上资产数据
-                </p>
+                <h3 className="mb-2 text-lg font-semibold text-white">
+                  {t('dashboard.connectTitle')}
+                </h3>
+                <p className="text-sm text-gray-400">{t('dashboard.connectHint')}</p>
               </div>
             </div>
           </Card>
@@ -265,7 +265,7 @@ export default function DashboardPage() {
                   onClick={() => fetchWalletAssets(true)}
                   disabled={!connected || walletLoading}
                 >
-                  刷新报告
+                  {t('dashboard.refreshReport')}
                 </button>
               </div>
               <div className="space-y-4">
@@ -291,9 +291,9 @@ export default function DashboardPage() {
             {/* Active Strategies Section */}
             <div>
               <div className="mb-6 flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-white">活跃策略</h2>
+                <h2 className="text-2xl font-bold text-white">{t('dashboard.activeStrategies')}</h2>
                 <button className="text-sm text-indigo-400 hover:text-indigo-300">
-                  查看全部 →
+                  {t('dashboard.viewAll')} →
                 </button>
               </div>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

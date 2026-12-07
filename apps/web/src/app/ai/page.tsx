@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useWallet } from '@solana/wallet-adapter-react'
 import { Button } from '@/components/ui/Button'
+import { useTranslation } from '@/hooks/useTranslation'
 import { MessageBubble } from '@/components/chat/MessageBubble'
 import { chatApi, knowledgeApi, type KnowledgeDocument } from '@/lib/api-client'
 import { Upload, FileText, Trash2, MessageSquare, BookOpen, X } from 'lucide-react'
@@ -36,6 +37,7 @@ interface Conversation {
 
 export default function AIAssistantPage() {
   const { connected, publicKey } = useWallet()
+  const { t } = useTranslation()
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeConversationId, setActiveConversationId] = useState<string>('')
   const [inputMessage, setInputMessage] = useState('')
@@ -403,7 +405,9 @@ export default function AIAssistantPage() {
               }
             >
               <BookOpen className="h-4 w-4" />
-              <span className="ml-2">{leftPanelMode === 'knowledge' ? '收起' : '知识库'}</span>
+              <span className="ml-2">
+                {leftPanelMode === 'knowledge' ? t('chat.collapse') : t('chat.knowledgeBase')}
+              </span>
             </Button>
             <Button
               variant="outline"
@@ -412,7 +416,7 @@ export default function AIAssistantPage() {
               onClick={createNewConversation}
             >
               <MessageSquare className="h-4 w-4" />
-              <span className="ml-2">新对话</span>
+              <span className="ml-2">{t('chat.newConversation')}</span>
             </Button>
           </div>
         </div>
@@ -442,9 +446,13 @@ export default function AIAssistantPage() {
                     }`}
                   >
                     <div className="mb-1 flex items-start justify-between">
-                      <h3 className="line-clamp-1 text-sm font-medium text-white">{conv.title}</h3>
+                      <h3 className="line-clamp-1 text-sm font-medium text-white">
+                        {conv.title === '新对话' ? t('chat.newConversation') : conv.title}
+                      </h3>
                       <div className="ml-2 flex flex-shrink-0 items-center gap-1">
-                        <span className="text-xs text-gray-500">{conv.timestamp}</span>
+                        <span className="text-xs text-gray-500">
+                          {conv.timestamp === '刚刚' ? t('chat.justNow') : conv.timestamp}
+                        </span>
                         {conversations.length > 1 && (
                           <button
                             onClick={(e) => {
@@ -478,10 +486,13 @@ export default function AIAssistantPage() {
                     <p className="mb-1 line-clamp-2 text-xs text-gray-400">
                       {conv.messages.length > 0
                         ? conv.messages[conv.messages.length - 1].content.slice(0, 50)
-                        : '开始新的对话...'}
+                        : t('chat.conversationPreview')}
                     </p>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-gray-500">{conv.messages.length} 条消息</span>
+                      <span className="text-xs text-gray-500">
+                        {conv.messages.length}{' '}
+                        {t(conv.messages.length === 1 ? 'chat.message' : 'chat.messages')}
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -491,8 +502,8 @@ export default function AIAssistantPage() {
             {/* 底部信息 */}
             <div className="flex-shrink-0 border-t border-gray-800 p-4">
               <div className="text-center text-xs text-gray-500">
-                <p>Powered by Solon AI</p>
-                <p className="mt-1">基于 LangGraph 多智能体</p>
+                <p>{t('chat.poweredBy')}</p>
+                <p className="mt-1">{t('chat.multiAgent')}</p>
               </div>
             </div>
           </>
@@ -578,9 +589,11 @@ export default function AIAssistantPage() {
         <div className="flex h-16 flex-shrink-0 items-center justify-between border-b border-gray-800 bg-gray-900/50 px-6">
           <div>
             <h2 className="text-lg font-semibold text-white">
-              {activeConversation?.title || '新对话'}
+              {!activeConversation || activeConversation.title === '新对话'
+                ? t('chat.newConversation')
+                : activeConversation.title}
             </h2>
-            <p className="text-xs text-gray-400">AI 智能助手 · 实时响应</p>
+            <p className="text-xs text-gray-400">{t('chat.status')}</p>
           </div>
         </div>
 
@@ -590,17 +603,15 @@ export default function AIAssistantPage() {
             <div className="flex h-full items-center justify-center">
               <div className="text-center">
                 <div className="mb-4 text-4xl">💬</div>
-                <p className="text-gray-400">开始与 AI 助手对话</p>
-                <p className="mt-2 text-sm text-gray-500">
-                  你可以询问关于 DeFi、资产管理、策略推荐等问题
-                </p>
+                <p className="text-gray-400">{t('chat.empty')}</p>
+                <p className="mt-2 text-sm text-gray-500">{t('chat.emptyHint')}</p>
                 {/* 快捷操作建议 */}
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
                   {[
-                    '💰 分析我的资产配置',
-                    '📊 推荐收益策略',
-                    '🛡️ 检查安全风险',
-                    '⚡ 查看套利机会',
+                    t('chat.analyzePortfolio'),
+                    t('chat.yieldStrategies'),
+                    t('chat.checkRisks'),
+                    t('chat.arbitrage'),
                   ].map((suggestion) => (
                     <button
                       key={suggestion}
@@ -633,7 +644,7 @@ export default function AIAssistantPage() {
                       handleSend()
                     }
                   }}
-                  placeholder="输入您的问题，Shift + Enter 换行..."
+                  placeholder={t('chat.multilinePlaceholder')}
                   className="w-full resize-none rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-white focus:border-indigo-500 focus:outline-none"
                   rows={3}
                   disabled={isLoading}
@@ -659,9 +670,7 @@ export default function AIAssistantPage() {
                 )}
               </Button>
             </div>
-            <div className="mt-2 text-center text-xs text-gray-500">
-              AI 可能会出错，请核实重要信息
-            </div>
+            <div className="mt-2 text-center text-xs text-gray-500">{t('chat.disclaimer')}</div>
           </div>
         </div>
       </div>
