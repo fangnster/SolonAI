@@ -19,9 +19,6 @@ SolonAI 是一款面向 Solana 用户的 AI 辅助 DeFi 应用。它把**钱包�
 
 ![SolonAI 钱包资产看板，显示样例总资产及 SOL 和 USDC 持仓](docs/images/wallet-dashboard.jpg)
 
-<details>
-<summary>查看策略中心和 AI 助手</summary>
-
 **策略中心**展示代币、金额、风险偏好和期限等输入。图中的收益率区间是界面示例。
 
 ![SolonAI 策略表单，显示代币选择、风险偏好和期限](docs/images/strategy-builder.jpg)
@@ -29,8 +26,6 @@ SolonAI 是一款面向 Solana 用户的 AI 辅助 DeFi 应用。它把**钱包�
 **AI 助手**展示对话、知识库入口和快捷提问，输入框里是尚未发送的示例问题。
 
 ![SolonAI AI 助手，带知识库入口和一条关于质押与借贷风险的示例提问](docs/images/ai-assistant.jpg)
-
-</details>
 
 ## 解决的问题
 
