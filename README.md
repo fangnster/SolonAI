@@ -1,6 +1,8 @@
 # SolonAI｜Solana 链上资产与 DeFi 助手
 
-简体中文 · [English](README.en.md)
+**[Read the current SolonAI project overview in English →](README.en.md)**
+
+以下为中文项目介绍。
 
 SolonAI 是一款面向 Solana 用户的 AI 辅助 DeFi 应用。它把**钱包持仓、兑换报价、策略分析和风险提示**放在同一个工作台，让用户看清自己的持仓、估算一笔兑换能换到多少，并在决定下一步操作前了解相关风险。
 
