@@ -13,6 +13,25 @@ SolonAI is an AI-assisted DeFi application for Solana users. It brings **wallet 
 | AI chat and strategy exploration | Ask questions about DeFi protocols in plain language. The strategy module uses an investment amount, risk preference, and time horizon to generate options for review. |
 | Risk review | View risk assessments, alerts, transaction history, and token approvals together to identify activity that warrants a closer look. |
 
+## Interface preview
+
+**Wallet dashboard.** The overview shows SOL and USDC holdings. Balances, returns, and risk labels come from the application's built-in demo data.
+
+![SolonAI wallet dashboard showing sample portfolio totals and SOL and USDC holdings](docs/images/wallet-dashboard.jpg)
+
+<details>
+<summary>See the strategy builder and AI assistant</summary>
+
+**Strategy builder.** The form takes a token, amount, risk preference, and time horizon. The displayed APY ranges are illustrative.
+
+![SolonAI strategy form showing the token selector, risk preferences, and time horizon](docs/images/strategy-builder.jpg)
+
+**AI assistant.** The workspace includes a knowledge-base entry point, suggested prompts, and an example question in the composer before submission.
+
+![SolonAI chat workspace with a knowledge-base button and a draft question about staking and lending risk](docs/images/ai-assistant.jpg)
+
+</details>
+
 ## Problems it addresses
 
 - **Fragmented information.** Wallet holdings, protocol documentation, quotes, and risk information often live in different tools. SolonAI puts them in one workspace so users can move from understanding their holdings to exploring what they could do next.
