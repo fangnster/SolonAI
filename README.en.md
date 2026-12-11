@@ -4,16 +4,11 @@
 
 [简体中文](README.md) · English
 
-SolonAI is a **Web3 investment assistant for Solana users**. It brings wallet holdings, swap quotes, DeFi research, and risk review into one workspace so users can compare their options and understand the risks before taking action.
+SolonAI helps Solana users view holdings, compare swap quotes, and explore DeFi options.
 
-## What users can do
-
-| Feature | What it offers |
-| --- | --- |
-| **DeFi research agent** | Answers plain-language questions about DeFi protocols. For example, users can ask how staking and lending differ, where returns come from, and what risks to consider. |
-| **Strategy agent** | Uses the user's budget, time horizon, and risk tolerance to suggest options for comparison and review. |
-| **Risk agent** | Brings risk assessments, transaction history, and token approvals together so users can spot issues such as high-risk tokens and unlimited token approvals. |
-| Wallet and swap quotes | Connect a wallet to review holdings, then check estimated swap proceeds and set an acceptable slippage tolerance. |
+- **Research agent** explains how staking and lending work and what risks they carry.
+- **Strategy agent** suggests options based on budget, time horizon, and risk tolerance.
+- **Risk agent** flags high-risk tokens and unlimited token approvals.
 
 ## Interface preview
 
