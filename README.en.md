@@ -1,19 +1,19 @@
-# SolonAI | AI-Assisted DeFi Workspace for Solana
+# SolonAI | Web3 Investment Assistant for Solana
 
 **[View all 5 interface screenshots →](#interface-preview)**
 
 [简体中文](README.md) · English
 
-SolonAI is an AI-assisted DeFi application for Solana users. It brings **wallet holdings, swap quotes, strategy analysis, and risk information** into one workspace. Users can see what their wallet holds, estimate what a swap would return, and understand the risks to consider before taking action.
+SolonAI is a **Web3 investment assistant for Solana users**. It brings wallet holdings, swap quotes, DeFi research, and risk review into one workspace so users can compare their options and understand the risks before taking action.
 
 ## What users can do
 
 | Feature | What it offers |
 | --- | --- |
-| Wallet dashboard | Connect a Solana wallet, view SOL and SPL token balances, distinguish separate accounts for the same token, and see when balances were read. |
-| Swap quotes | Specify the tokens and input amount through a quote API, estimate the output amount, and set a slippage tolerance. |
-| AI chat and strategy exploration | Ask questions about DeFi protocols in plain language. The strategy module uses an investment amount, risk preference, and time horizon to generate options for review. |
-| Risk review | View risk assessments, alerts, transaction history, and token approvals together to identify activity that warrants a closer look. |
+| **DeFi research agent** | Answers plain-language questions about DeFi protocols. For example, users can ask how staking and lending differ, where returns come from, and what risks to consider. |
+| **Strategy agent** | Uses the user's budget, time horizon, and risk tolerance to suggest options for comparison and review. |
+| **Risk agent** | Brings risk assessments, transaction history, and token approvals together so users can spot issues such as high-risk tokens and unlimited token approvals. |
+| Wallet and swap quotes | Connect a wallet to review holdings, then check estimated swap proceeds and set an acceptable slippage tolerance. |
 
 ## Interface preview
 
@@ -40,10 +40,11 @@ SolonAI is an AI-assisted DeFi application for Solana users. It brings **wallet 
 ## Problems it addresses
 
 - **Fragmented information.** Wallet holdings, protocol documentation, quotes, and risk information often live in different tools. SolonAI puts them in one workspace so users can move from understanding their holdings to exploring what they could do next.
-- **Incorrect amounts and stale balances.** Token decimal precision varies. SolonAI preserves integer amounts and token precision from chain reads through the API and UI. Cached reports retain the original read time so users can tell how current the displayed balance is.
 - **Strategy suggestions need context.** The agent workflow uses the user's intent, budget, and risk preference. It retrieves relevant protocol information to help explain the assumptions and risks behind the options it presents.
 
 ## Key technologies
+
+- **Amount precision and data freshness.** SolonAI preserves integer token amounts and their decimal precision from chain reads through the API and UI. Cached reports retain the original balance read time.
 
 | Layer | Design |
 | --- | --- |
