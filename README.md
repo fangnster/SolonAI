@@ -2,7 +2,7 @@
 
 **[查看全部 5 张界面截图 →](#界面预览)**
 
-**[Read the current SolonAI project overview in English →](README.en.md)**
+**[English →](README.en.md)**
 
 SolonAI 是面向 Solana 用户的链上理财助手，可查看持仓、比较兑换报价并探索 DeFi 方案。
 

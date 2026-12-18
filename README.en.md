@@ -2,7 +2,7 @@
 
 **[View all 5 interface screenshots →](#interface-preview)**
 
-[简体中文](README.md) · English
+[Simplified Chinese](README.md)
 
 SolonAI helps Solana users view holdings, compare swap quotes, and explore DeFi options.
 
